@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shanghai Encounter Simulator</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-title">Shanghai Encounter Simulator</div>
+          <div class="brand-sub">Monte Carlo walk for a chance meeting</div>
+        </div>
+        <div class="status" id="status">Ready</div>
+      </header>
+      <main class="layout">
+        <section class="panel">
+          <div class="panel-section">
+            <h2>Points</h2>
+            <p class="hint">Click the map to pick A then B. Drag markers to adjust.</p>
+            <div class="coord-row">
+              <span class="coord-label">A</span>
+              <span class="coord-value" id="coord-a">Not set</span>
+            </div>
+            <div class="coord-row">
+              <span class="coord-label">B</span>
+              <span class="coord-value" id="coord-b">Not set</span>
+            </div>
+            <div class="buttons">
+              <button id="reset-btn" class="ghost">Reset</button>
+              <button id="swap-btn" class="ghost">Swap A/B</button>
+            </div>
+          </div>
+          <div class="panel-section">
+            <h2>Simulation</h2>
+            <label class="field">
+              Transport
+              <select id="transport-select">
+                <option value="walk">walk</option>
+                <option value="drive">drive</option>
+                <option value="transit">transit</option>
+              </select>
+            </label>
+            <label class="field">
+              Mode
+              <select id="mode-select">
+                <option value="random">random</option>
+                <option value="toward_each_other">toward_each_other</option>
+                <option value="toward_poi">toward_poi</option>
+              </select>
+            </label>
+            <label class="field">
+              runs
+              <input id="runs-input" type="number" min="100" max="20000" step="100" value="3000" />
+            </label>
+            <label class="field">
+              seed (optional)
+              <input id="seed-input" type="number" step="1" placeholder="blank for random" />
+            </label>
+            <button id="start-btn" class="primary">Start Simulation</button>
+          </div>
+          <div class="panel-section">
+            <h2>Results</h2>
+            <div class="result-row">
+              <span class="result-label">Meet Probability</span>
+              <span class="result-value" id="result-prob">-</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">Average Meet Time</span>
+              <span class="result-value" id="result-time">-</span>
+            </div>
+            <div class="hint" id="hotspot-hint">Hotspots are shown on the map.</div>
+          </div>
+        </section>
+        <section class="map-wrap">
+          <div id="map"></div>
+          <div class="map-footer">
+            &copy; OpenStreetMap contributors - Data license ODbL
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
